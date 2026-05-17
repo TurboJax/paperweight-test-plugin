@@ -1,0 +1,6 @@
+name: paperweight-test-plugin
+version: '1.0.0'
+main: my.plugin.MyPlugin
+api-version: '1.17'
+author: "TurboJax"
+description: "Test plugin for paperweight-userdev"

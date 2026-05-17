@@ -5,18 +5,18 @@ import org.bukkit.Bukkit;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
-public interface PaperHooks {
+public interface VersionLoader {
   void doSomething(Logger logger);
 
-  static PaperHooks get() {
+  static VersionLoader get() {
     return Holder.INSTANCE;
   }
 
   final class Holder {
-    private static final PaperHooks INSTANCE;
+    private static final VersionLoader INSTANCE;
 
     static {
-      final PaperHooks hooks;
+      final VersionLoader hooks;
       String minecraftVersion = minecraftVersionFromServerBuildInfo();
       if (minecraftVersion == null) {
         minecraftVersion = Bukkit.getServer().getMinecraftVersion();
@@ -24,7 +24,7 @@ public interface PaperHooks {
       // You probably want to do something smarter here
       try {
         final String underscored = minecraftVersion.replace(".", "_");
-        hooks = (PaperHooks) Class.forName("my.plugin.hooks.paper_" + underscored + ".PaperHooks" + underscored).getDeclaredConstructors()[0].newInstance();
+        hooks = (VersionLoader) Class.forName("my.plugin.hooks.paper_" + underscored + ".PaperHooks" + underscored).getDeclaredConstructors()[0].newInstance();
       } catch (final ReflectiveOperationException e) {
         throw new RuntimeException("Could not create PaperHooks for " + minecraftVersion, e);
       }

@@ -1,12 +1,11 @@
 plugins {
-  `my-conventions`
   id("io.papermc.paperweight.userdev")
 }
 
 dependencies {
-  implementation(project(":paper_hooks"))
-
   paperweight.paperDevBundle("26.1.2.build.+")
+
+  compileOnly(project(":paper"))
 }
 
 tasks.withType<JavaCompile>().configureEach {
