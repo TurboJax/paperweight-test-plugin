@@ -7,6 +7,9 @@ plugins {
   id("com.gradleup.shadow") version "9.4.1"
 }
 
+group = "org.turbojax"
+version = "1.0.0"
+
 dependencies {
   // Loading projects
   implementation(project(":paper"))
